@@ -1,6 +1,6 @@
 # 🗺️ My Maps Modern Design
 
-[![Version](https://img.shields.io/badge/version-2.4.9-lightblue.svg)](https://github.com/Bubliktgg/google-my-maps-modern-design/releases)
+[![Version](https://img.shields.io/badge/version-2.4.9-lightblue.svg)](https://github.com/jerseydrush/google-my-maps-modern-design/releases)
 [![License](https://img.shields.io/badge/license-MIT-darkgrey.svg)](LICENSE)
 
 # ENG:
@@ -89,7 +89,7 @@ Distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
 ## 📞 Contact & Support
 
 - **Author:** JerseyDrush
-- **GitHub:** [github.com/Bubliktgg](https://github.com/jerseydrush)
+- **GitHub:** [github.com/jerseydrush](https://github.com/jerseydrush)
 
 ## ⭐ Acknowledgments
 
@@ -185,7 +185,7 @@ my-maps-modern-design/
 ## 📞 Контакты и поддержка
 
 - **Автор:** JerseyDrush
-- **GitHub:** [github.com/Bubliktgg](https://github.com/jerseydrush)
+- **GitHub:** [github.com/jerseydrush](https://github.com/jerseydrush)
 
 ## ⭐ Благодарности
 
