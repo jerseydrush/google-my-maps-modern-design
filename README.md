@@ -67,6 +67,7 @@ The extension works automatically when Google My Maps pages are loaded.
 Click the extension icon in the extension panel:
 - 🔍 **Page info** (view/edit/main)
 - 🔄 **Refresh styles** - force application
+- 🖼️ **Custom tab icon and watermark** - optional, disabled by default; unofficial and not affiliated with Google
 - 📋 **List of applied enhancements**
 
 ## 🏗️ Project Structure
@@ -148,6 +149,7 @@ Thanks to everyone who tested and suggested improvements for this extension!
 
 - Розширення застосовується автоматично після завантаження сторінки Google My Maps.
 - Натисніть іконку розширення для перегляду статусу, зміни мови та оновлення стилів.
+- Неофіційну іконку вкладки та вотермарку можна ввімкнути одним перемикачем у popup; за замовчуванням вони вимкнені.
 - Натисніть Патаку в куті екрана, щоб відкрити [telegram.me/patakyno](https://t.me/patakyno) у новій вкладці.
 
 ## 📄 Ліцензія
@@ -216,6 +218,7 @@ Thanks to everyone who tested and suggested improvements for this extension!
 Нажмите на иконку расширения в панели расширений:
 - 🔍 **Информация о странице** (просмотр/редактирование/главная)
 - 🔄 **Обновить стили** - принудительное применение
+- 🖼️ **Своя иконка вкладки и вотермарка** - включаются одним переключателем, по умолчанию выключены; неофициальные и не связаны с Google
 - 📋 **Список применённых улучшений**
 
 ## 🏗️ Структура проекта

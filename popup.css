@@ -150,6 +150,35 @@ a:focus-visible {
     color: #0842A0;
 }
 
+.favicon-setting {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    background: #fff;
+    color: #202124;
+    cursor: pointer;
+}
+
+.favicon-setting input {
+    margin: 2px 0 0;
+    accent-color: #0b57d0;
+}
+
+.favicon-setting-copy {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.favicon-setting-copy small {
+    color: #5f6368;
+    line-height: 1.4;
+}
+
 .features {
     font-size: 12px;
     color: #5f6368;

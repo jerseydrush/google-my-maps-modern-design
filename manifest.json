@@ -7,7 +7,8 @@
         {
             "resources": [
                 "icons/favicon.png",
-                "resources/pataka.png"
+                "resources/pataka.png",
+                "resources/GoogleMyMaps.png"
             ],
             "matches": [
                 "https://www.google.ca/*",

@@ -682,12 +682,6 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     background-color: transparent !important;
 }
 
-/* GMM Logo */
-#watermark,
-#map-renderer-container>div:last-child>div {
-    background: url('https://raw.githubusercontent.com/jerseydrush/google-my-maps-modern-design/refs/heads/main/resources/GoogleMyMaps.png') left top / contain no-repeat !important;
-}
-
 /* ===== EDIT PAGE STYLES ===== */
 
 #map-title-desc-bar .i4ewOd-r4nke {

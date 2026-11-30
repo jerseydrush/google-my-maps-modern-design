@@ -14,43 +14,89 @@ const CONFIG = {
 };
 const sliderObservers = new WeakMap();
 
-function changeFavicon() {
-    const newFavicon = chrome.runtime.getURL('icons/favicon.png');
+function syncCustomBranding(enabled) {
+    const faviconId = 'my-maps-modern-design-favicon';
+    const favicon = document.getElementById(faviconId);
+    const watermarkStyleId = 'my-maps-modern-design-watermark-style';
+    const watermarkStyle = document.getElementById(watermarkStyleId);
 
-    // Remove the existing favicon
-    document.querySelectorAll("link[rel*='icon']").forEach(link => link.remove());
+    if (!enabled) {
+        globalThis.__myMapsFaviconObserver?.disconnect();
+        globalThis.__myMapsFaviconObserver = null;
+        document.querySelectorAll('link[data-mymaps-original-icon-rel]').forEach(link => {
+            link.rel = link.dataset.mymapsOriginalIconRel;
+            delete link.dataset.mymapsOriginalIconRel;
+        });
+        favicon?.remove();
+        watermarkStyle?.remove();
+        document.querySelectorAll("link[rel*='icon']").forEach(link => {
+            if (link.href === chrome.runtime.getURL('icons/favicon.png')) link.remove();
+        });
+        return;
+    }
 
-    // Create the new favicon
-    const link = document.createElement('link');
-    link.rel = 'shortcut icon';
-    link.href = newFavicon;
-    document.head.appendChild(link);
-}
+    if (!document.head) return;
 
-function init() {
-    try {
-        changeFavicon();
-    } catch (error) {
-        console.error('Error when replacing the favicon:', error);
+    const enforceCustomFavicon = () => {
+        const currentIcons = document.querySelectorAll("link[rel*='icon']");
+        currentIcons.forEach(link => {
+            if (link.id !== faviconId) {
+                if (!link.hasAttribute('data-mymaps-original-icon-rel')) {
+                    link.dataset.mymapsOriginalIconRel = link.rel;
+                }
+                link.rel = 'alternate';
+            }
+        });
+
+        const activeCustomFavicon = document.getElementById(faviconId);
+        if (!activeCustomFavicon || activeCustomFavicon.parentNode !== document.head) {
+            document.head.appendChild(activeCustomFavicon || customFavicon);
+        }
+    };
+
+    const customFavicon = favicon || document.createElement('link');
+    customFavicon.id = faviconId;
+    customFavicon.rel = 'icon';
+    customFavicon.type = 'image/png';
+    customFavicon.href = chrome.runtime.getURL('icons/favicon.png');
+    enforceCustomFavicon();
+
+    if (!globalThis.__myMapsFaviconObserver) {
+        globalThis.__myMapsFaviconObserver = new MutationObserver(() => {
+            enforceCustomFavicon();
+        });
+        globalThis.__myMapsFaviconObserver.observe(document.head, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['rel', 'href']
+        });
+    }
+
+    const style = watermarkStyle || document.createElement('style');
+    style.id = watermarkStyleId;
+    style.textContent = `
+        #watermark,
+        #map-renderer-container > div:last-child > div {
+            background: url("${chrome.runtime.getURL('resources/GoogleMyMaps.png')}") left top / contain no-repeat !important;
+        }
+    `;
+    if (!watermarkStyle) {
+        document.head.appendChild(style);
     }
 }
 
-// Start and keep the favicon synchronized
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+if (!globalThis.__myMapsBrandingPreferenceListener) {
+    chrome.storage.local.get({ customBrandingEnabled: false }, result => {
+        syncCustomBranding(result.customBrandingEnabled === true);
+    });
 
-// Restore the favicon if the website replaces it later
-if (!globalThis.__myMapsFaviconObserver) {
-    globalThis.__myMapsFaviconObserver = new MutationObserver(() => {
-        const currentIcon = document.querySelector("link[rel*='icon']");
-        if (currentIcon && !currentIcon.href.includes('chrome-extension://')) {
-            init();
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+        if (areaName === 'local' && changes.customBrandingEnabled) {
+            syncCustomBranding(changes.customBrandingEnabled.newValue === true);
         }
     });
-    globalThis.__myMapsFaviconObserver.observe(document.head, { childList: true, subtree: true });
+    globalThis.__myMapsBrandingPreferenceListener = true;
 }
 
 // ===== DECORATIVE PATAKA IMAGE =====

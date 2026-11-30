@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const featuresTitle = document.getElementById('featuresTitle');
     const featuresList = document.getElementById('featuresList');
     const refreshText = document.getElementById('refreshText');
+    const customBrandingToggle = document.getElementById('customBrandingToggle');
+    const brandingSettingTitle = document.getElementById('brandingSettingTitle');
+    const brandingSettingNotice = document.getElementById('brandingSettingNotice');
     const langButtons = document.querySelectorAll('.lang-btn');
     const githubLink = document.getElementById('githubLink');
     let statusHideTimeout = null;
@@ -24,6 +27,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 'main': 'main (maps list)'
             },
             featuresTitle: "Applied improvements:",
+            brandingSettingTitle: "Custom tab icon and watermark",
+            brandingSettingNotice: "Unofficial visual customization; not affiliated with Google. Disabled by default.",
+            brandingSaveError: "Could not save this visual customization preference.",
             features: [
                 ["Updated windows:", "Added rounding, improved design"],
                 ["Modern shadows:", "Depth and volume"],
@@ -54,6 +60,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 'main': 'главная (список карт)'
             },
             featuresTitle: "Применённые улучшения:",
+            brandingSettingTitle: "Своя иконка вкладки и вотермарка",
+            brandingSettingNotice: "Неофициальное оформление; расширение не связано с Google. По умолчанию выключено.",
+            brandingSaveError: "Не удалось сохранить настройку оформления.",
             features: [
                 ["Обновление окон:", "Добавлены скругления, улучшен дизайн"],
                 ["Современные тени:", "Глубина и объём"],
@@ -84,6 +93,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 'main': 'головна (список карт)'
             },
             featuresTitle: "Застосовані покращення:",
+            brandingSettingTitle: "Власна іконка вкладки та вотермарка",
+            brandingSettingNotice: "Неофіційне оформлення; розширення не пов’язане з Google. За замовчуванням вимкнене.",
+            brandingSaveError: "Не вдалося зберегти налаштування оформлення.",
             features: [
                 ["Оновлення вікон:", "Додано заокруглення та покращено дизайн"],
                 ["Сучасні тіні:", "Глибина та обʼєм"],
@@ -197,6 +209,8 @@ document.addEventListener('DOMContentLoaded', function () {
         pageInfo.textContent = t.loading;
         featuresTitle.textContent = t.featuresTitle;
         refreshText.textContent = t.refreshText;
+        brandingSettingTitle.textContent = t.brandingSettingTitle;
+        brandingSettingNotice.textContent = t.brandingSettingNotice;
 
         // Rebuild the feature list without HTML injection
         featuresList.replaceChildren();
@@ -231,6 +245,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Refresh page information after a language change
                 await loadPageInfo();
+            }
+        });
+    });
+
+    chrome.storage.local.get({ customBrandingEnabled: false }, result => {
+        if (chrome.runtime.lastError) {
+            console.error('Visual customization preference load failed:', chrome.runtime.lastError.message);
+            return;
+        }
+        customBrandingToggle.checked = result.customBrandingEnabled === true;
+    });
+
+    customBrandingToggle.addEventListener('change', function () {
+        const enabled = customBrandingToggle.checked;
+        chrome.storage.local.set({ customBrandingEnabled: enabled }, () => {
+            if (chrome.runtime.lastError) {
+                customBrandingToggle.checked = !enabled;
+                console.error('Visual customization preference save failed:', chrome.runtime.lastError.message);
+                showStatus(translations[currentLang].brandingSaveError, 'error');
             }
         });
     });
