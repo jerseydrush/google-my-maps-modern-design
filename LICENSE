@@ -1,18 +1,92 @@
 Copyright (c) 2025-2026 Jersey Drush
 
-ENG:
+MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this extension, to use, copy, modify, and distribute the extension
-for any purpose, including commercial purposes, subject to the condition
-that the copyright notice and this permission notice are included in all copies.
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-THE EXTENSION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-RUS:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-Разрешается свободное использование, копирование, модификация и распространение
-данного расширения для любых целей, включая коммерческие, при условии сохранения
-уведомления об авторском праве и данного разрешения во всех копиях.
+Scope and third-party rights:
+This license applies to the original parts of this project. It does not grant
+rights to Google, Google My Maps, or any third-party trademarks, logos, content,
+or assets. Those remain subject to their respective owners' rights and terms.
 
-РАСШИРЕНИЕ ПРЕДОСТАВЛЯЕТСЯ "КАК ЕСТЬ", БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ.
+Unofficial status:
+This is an independent, unofficial project and is not affiliated with,
+authorized, sponsored, or endorsed by Google.
+
+Український переклад (неофіційний):
+
+Ліцензія MIT
+
+Цим безоплатно надається дозвіл будь-якій особі, яка отримала копію цього
+програмного забезпечення та супровідних файлів документації («Програмне
+забезпечення»), використовувати Програмне забезпечення без обмежень, зокрема
+права використовувати, копіювати, змінювати, об’єднувати, публікувати,
+розповсюджувати, субліцензувати та/або продавати його копії, а також дозволяти
+це особам, яким надається Програмне забезпечення, за таких умов:
+
+Зазначене вище повідомлення про авторське право та цей дозвіл мають бути
+включені до всіх копій або істотних частин Програмного забезпечення.
+
+ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ НАДАЄТЬСЯ «ЯК Є», БЕЗ ЖОДНИХ ГАРАНТІЙ, ЯВНИХ ЧИ
+НЕЯВНИХ, ЗОКРЕМА ГАРАНТІЙ ТОВАРНОЇ ПРИДАТНОСТІ, ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ
+ТА НЕНАРУШЕННЯ ПРАВ. ЗА ЖОДНИХ ОБСТАВИН АВТОРИ АБО ВЛАСНИКИ АВТОРСЬКИХ ПРАВ
+НЕ НЕСУТЬ ВІДПОВІДАЛЬНОСТІ ЗА БУДЬ-ЯКІ ПРЕТЕНЗІЇ, ЗБИТКИ ЧИ ІНШУ
+ВІДПОВІДАЛЬНІСТЬ, ЩО ВИНИКАЮТЬ УНАСЛІДОК ДОГОВОРУ, ДЕЛІКТУ АБО ІНШИХ ПІДСТАВ,
+У ЗВ’ЯЗКУ З ПРОГРАМНИМ ЗАБЕЗПЕЧЕННЯМ, ЙОГО ВИКОРИСТАННЯМ АБО ІНШИМИ ДІЯМИ З НИМ.
+
+Ця ліцензія поширюється на оригінальні частини проєкту й не надає прав на
+Google, Google My Maps, а також на сторонні торговельні марки, логотипи,
+контент чи ресурси. Вони залишаються під дією прав і умов відповідних власників.
+
+Це незалежний неофіційний проєкт, не пов’язаний із Google, не уповноважений,
+не спонсорований і не схвалений Google.
+
+Русский перевод (неофициальный):
+
+Лицензия MIT
+
+Настоящим бесплатно предоставляется разрешение любому лицу, получившему копию
+данного программного обеспечения и сопутствующей документации («Программное
+обеспечение»), использовать Программное обеспечение без ограничений, включая,
+помимо прочего, права использовать, копировать, изменять, объединять,
+публиковать, распространять, сублицензировать и/или продавать его копии, а
+также разрешать это лицам, которым предоставляется Программное обеспечение,
+при соблюдении следующих условий:
+
+Указанное выше уведомление об авторских правах и настоящий текст разрешения
+должны включаться во все копии или существенные части Программного обеспечения.
+
+ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ,
+ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ГАРАНТИИ ТОВАРНОЙ
+ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ И НЕНАРУШЕНИЯ ПРАВ. НИ ПРИ КАКИХ
+ОБСТОЯТЕЛЬСТВАХ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА ЛЮБЫЕ
+ПРЕТЕНЗИИ, УБЫТКИ ИЛИ ИНУЮ ОТВЕТСТВЕННОСТЬ, ВОЗНИКШИЕ ИЗ ДОГОВОРА, ДЕЛИКТА
+ИЛИ ИНЫХ ОСНОВАНИЙ, В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ, ЕГО ИСПОЛЬЗОВАНИЕМ
+ИЛИ ИНЫМИ ДЕЙСТВИЯМИ С НИМ.
+
+Эта лицензия распространяется на оригинальные части проекта и не предоставляет
+прав на Google, Google My Maps, а также на сторонние товарные знаки, логотипы,
+контент или ресурсы. Они остаются под действием прав и условий соответствующих
+владельцев.
+
+Это независимый неофициальный проект, не связанный с Google, не уполномоченный,
+не спонсируемый и не одобренный Google.
+
+The English MIT License text above is the authoritative license text. The
+Ukrainian and Russian translations are provided for convenience only.

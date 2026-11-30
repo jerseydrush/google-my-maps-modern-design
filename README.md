@@ -3,6 +3,10 @@
 [![Version](https://img.shields.io/badge/version-2.5.0-lightblue.svg)](https://github.com/jerseydrush/google-my-maps-modern-design/releases)
 [![License](https://img.shields.io/badge/license-MIT-darkgrey.svg)](LICENSE)
 
+> **Unofficial extension:** This independent project is not affiliated with,
+> authorized, sponsored, or endorsed by Google. Google, Google My Maps, and
+> related marks and assets remain the property of their respective owners.
+
 ## Language navigation
 
 - [English](#eng)
