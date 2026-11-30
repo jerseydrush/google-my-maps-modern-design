@@ -6,10 +6,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const featuresList = document.getElementById('featuresList');
     const refreshText = document.getElementById('refreshText');
     const langButtons = document.querySelectorAll('.lang-btn');
-    const langIndicator = document.getElementById('langIndicator');
     const githubLink = document.getElementById('githubLink');
+    let statusHideTimeout = null;
 
-    // Тексты для разных языков
+    // Text for each supported language
     const translations = {
         en: {
             title: "🎨 My Maps Modern Design",
@@ -20,15 +20,16 @@ document.addEventListener('DOMContentLoaded', function () {
             pageTypes: {
                 'viewer': 'view',
                 'edit': 'edit',
+                'copy': 'copy',
                 'main': 'main (maps list)'
             },
             featuresTitle: "Applied improvements:",
             features: [
-                "<strong>Updated windows:</strong> Added rounding, improved design",
-                "<strong>Modern shadows:</strong> Depth and volume",
-                "<strong>Smooth animations:</strong> Hover effects",
-                "<strong>Improved panels:</strong> Search, tools, zoom and others",
-                "<strong>Block design:</strong> Stylish blocks"
+                ["Updated windows:", "Added rounding, improved design"],
+                ["Modern shadows:", "Depth and volume"],
+                ["Smooth animations:", "Hover effects"],
+                ["Improved panels:", "Search, tools, zoom and others"],
+                ["Block design:", "Stylish blocks"]
             ],
             refreshText: "Refresh styles",
             statusMessages: {
@@ -49,15 +50,16 @@ document.addEventListener('DOMContentLoaded', function () {
             pageTypes: {
                 'viewer': 'просмотра',
                 'edit': 'редактирования',
+                'copy': 'копирования',
                 'main': 'главная (список карт)'
             },
             featuresTitle: "Применённые улучшения:",
             features: [
-                "<strong>Обновление окон:</strong> Добавлены скругления, улучшен дизайн",
-                "<strong>Современные тени:</strong> Глубина и объём",
-                "<strong>Плавные анимации:</strong> Эффекты при наведении",
-                "<strong>Улучшенные панели:</strong> Поиск, инструменты, зум и другие",
-                "<strong>Блочный дизайн:</strong> Стильные блоки"
+                ["Обновление окон:", "Добавлены скругления, улучшен дизайн"],
+                ["Современные тени:", "Глубина и объём"],
+                ["Плавные анимации:", "Эффекты при наведении"],
+                ["Улучшенные панели:", "Поиск, инструменты, зум и другие"],
+                ["Блочный дизайн:", "Стильные блоки"]
             ],
             refreshText: "Обновить стили",
             statusMessages: {
@@ -68,13 +70,43 @@ document.addEventListener('DOMContentLoaded', function () {
                 injectSuccess: "✅ Стили успешно применены",
                 wrongPage: "❌ Это не страница Google My Maps"
             }
+        },
+        uk: {
+            title: "🎨 My Maps Modern Design",
+            loading: "Завантаження інформації про сторінку...",
+            unknownPage: "Інформація про сторінку недоступна",
+            notActivated: "Розширення не активовано на цій сторінці",
+            notMyMaps: "❌ Це не сторінка Google My Maps",
+            pageTypes: {
+                'viewer': 'перегляду',
+                'edit': 'редагування',
+                'copy': 'копіювання',
+                'main': 'головна (список карт)'
+            },
+            featuresTitle: "Застосовані покращення:",
+            features: [
+                ["Оновлення вікон:", "Додано заокруглення та покращено дизайн"],
+                ["Сучасні тіні:", "Глибина та обʼєм"],
+                ["Плавні анімації:", "Ефекти при наведенні"],
+                ["Покращені панелі:", "Пошук, інструменти, масштабування та інше"],
+                ["Блочний дизайн:", "Стильні блоки"]
+            ],
+            refreshText: "Оновити стилі",
+            statusMessages: {
+                success: "✅ Стилі успішно застосовано",
+                contentSuccess: "Стилі успішно перезавантажено",
+                error: "❌ Не вдалося застосувати стилі. Перезавантажте сторінку.",
+                noTab: "❌ Не вдалося знайти активну вкладку",
+                injectSuccess: "✅ Стилі введено та застосовано",
+                wrongPage: "❌ Це не сторінка Google My Maps"
+            }
         }
     };
 
-    // Текущий язык
+    // Current language
     let currentLang = 'en';
 
-    // Проверка, является ли страница Google My Maps
+    // Check whether the URL belongs to Google My Maps
     function isGoogleMyMapsUrl(url) {
         if (!url) return false;
 
@@ -82,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const urlObj = new URL(url);
             const hostname = urlObj.hostname.toLowerCase();
 
-            // Основные проверяемые домены
+            // Supported Google domains
             const supportedDomains = [
                 'www.google.ca',
                 'www.google.co.uk',
@@ -98,30 +130,29 @@ document.addEventListener('DOMContentLoaded', function () {
                 'www.google.ru'
             ];
 
-            // Проверяем точное совпадение с поддерживаемыми доменами
-            // ИЛИ проверяем по регулярному выражению для других доменов Google
+            // Match an exact supported domain or another Google country domain
             const isGoogleDomain = supportedDomains.includes(hostname) ||
                 /^www\.google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(hostname);
 
-            // Проверяем путь на соответствие Google My Maps
+            // Verify the Google My Maps path
             return isGoogleDomain && urlObj.pathname.startsWith('/maps/d/');
         } catch (e) {
             return false;
         }
     }
 
-    // Инициализация языка
+    // Initialize the language
     async function initLanguage() {
         try {
-            // Пытаемся получить сохраненный язык из localStorage
+            // Read the saved language
             const result = await new Promise(resolve => {
                 chrome.storage.local.get(['language'], resolve);
             });
 
-            if (result.language && (result.language === 'en' || result.language === 'ru')) {
+            if (result.language && ['en', 'uk', 'ru'].includes(result.language)) {
                 currentLang = result.language;
             } else {
-                // По умолчанию английский
+                // English is the default
                 currentLang = 'en';
                 await new Promise(resolve => {
                     chrome.storage.local.set({ language: 'en' }, resolve);
@@ -131,19 +162,19 @@ document.addEventListener('DOMContentLoaded', function () {
             updateLanguageUI();
             applyTranslations();
 
-            // Только ПОСЛЕ применения переводов загружаем информацию о странице
+            // Load page information after applying translations
             await loadPageInfo();
 
         } catch (error) {
             console.error('Language initialization error:', error);
-            // В случае ошибки используем английский по умолчанию
+            // Fall back to English if storage initialization fails
             currentLang = 'en';
             applyTranslations();
             loadPageInfo();
         }
     }
 
-    // UI переключатель языка
+    // Update the language switcher UI
     function updateLanguageUI() {
         const buttons = document.querySelectorAll('.lang-btn');
         const switcher = document.querySelector('.lang-switcher');
@@ -157,33 +188,40 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Применение переводов
+    // Apply translations
     function applyTranslations() {
         const t = translations[currentLang];
 
-        // Обновляем тексты
+        // Update text
         document.querySelector('h3').textContent = t.title;
         pageInfo.textContent = t.loading;
         featuresTitle.textContent = t.featuresTitle;
         refreshText.textContent = t.refreshText;
 
-        // Обновляем список улучшений
-        featuresList.innerHTML = t.features.map(feature => `<li>${feature}</li>`).join('');
+        // Rebuild the feature list without HTML injection
+        featuresList.replaceChildren();
+        t.features.forEach(([title, description]) => {
+            const item = document.createElement('li');
+            const strong = document.createElement('strong');
+            strong.textContent = `${title} `;
+            item.append(strong, document.createTextNode(description));
+            featuresList.appendChild(item);
+        });
 
-        // Обновляем ссылку GitHub в зависимости от языка
+        // Keep the GitHub link label stable across languages
         if (githubLink) {
             githubLink.textContent = currentLang === 'en' ? 'GitHub' : 'GitHub';
         }
     }
 
-    // Обработчик переключения языка
+    // Handle language switching
     langButtons.forEach(btn => {
         btn.addEventListener('click', async function () {
             const newLang = this.dataset.lang;
             if (newLang !== currentLang) {
                 currentLang = newLang;
 
-                // Сохраняем язык
+                // Save the language
                 await new Promise(resolve => {
                     chrome.storage.local.set({ language: currentLang }, resolve);
                 });
@@ -191,23 +229,30 @@ document.addEventListener('DOMContentLoaded', function () {
                 updateLanguageUI();
                 applyTranslations();
 
-                // Обновляем информацию о странице при смене языка
+                // Refresh page information after a language change
                 await loadPageInfo();
             }
         });
     });
 
-    // Обработчик клика по ссылке GitHub (открываем в новой вкладке)
+    // Open the GitHub link in a separate tab
     if (githubLink) {
         githubLink.addEventListener('click', function (e) {
-            // target="_blank" уже есть в HTML, но на всякий случай
+            // The target is already declared in HTML
             this.target = '_blank';
         });
     }
 
     refreshBtn.addEventListener('click', async function () {
         const t = translations[currentLang];
-        const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+        let tabs;
+        try {
+            tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+        } catch (error) {
+            console.error('Active tab lookup failed:', error);
+            showStatus(t.statusMessages.noTab, 'error');
+            return;
+        }
 
         if (!tabs || !tabs[0]) {
             showStatus(t.statusMessages.noTab, 'error');
@@ -216,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const currentUrl = tabs[0].url;
 
-        // Проверяем, что это страница Google My Maps
+        // Verify that this is a Google My Maps page
         if (!isGoogleMyMapsUrl(currentUrl)) {
             showStatus(t.statusMessages.wrongPage, 'error');
             pageInfo.textContent = t.notMyMaps;
@@ -224,13 +269,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         try {
-            // Попробуем сначала отправить сообщение (если content script уже загружен)
+            // Try the existing content script first
             const response = await chrome.tabs.sendMessage(tabs[0].id, {
                 action: "applyStyles"
             });
 
             if (response && response.success) {
-                // Используем правильное сообщение в зависимости от языка
+                // Use a translated success message
                 const successMessage = t.statusMessages.contentSuccess;
                 showStatus(`✅ ${successMessage}`, 'success');
                 await loadPageInfo();
@@ -239,17 +284,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
         } catch (error) {
-            // Если content script не загружен, выполняем его принудительно
-            console.log('Content script not loaded, injecting...');
-
-            // Двойная проверка перед инъекцией
+            // If the content script is missing, inject it explicitly
+            // Recheck the URL before injection
             if (!isGoogleMyMapsUrl(currentUrl)) {
                 showStatus(t.statusMessages.wrongPage, 'error');
                 return;
             }
 
             try {
-                // Внедряем стили и скрипт
+                // Inject the styles and script
                 await injectStylesAndScript(tabs[0].id);
                 showStatus(t.statusMessages.injectSuccess, 'success');
                 await loadPageInfo();
@@ -261,28 +304,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     async function injectStylesAndScript(tabId) {
-        // Внедряем CSS
+        // Inject CSS
         await chrome.scripting.insertCSS({
             target: { tabId: tabId },
             files: ['styles.css']
         });
 
-        // Внедряем JS
+        // Inject JavaScript
         await chrome.scripting.executeScript({
             target: { tabId: tabId },
             files: ['content.js']
         });
 
-        // Даем время на выполнение
+        // Allow the injected script time to initialize
         await new Promise(resolve => setTimeout(resolve, 500));
 
-        // Отправляем сообщение о применении стилей
+        // Ask the injected script to apply styles
         return chrome.tabs.sendMessage(tabId, { action: "applyStyles" });
     }
 
     async function loadPageInfo() {
         const t = translations[currentLang];
-        const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+        let tabs;
+        try {
+            tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+        } catch (error) {
+            pageInfo.textContent = t.unknownPage;
+            return;
+        }
 
         if (!tabs || !tabs[0]) {
             pageInfo.textContent = t.unknownPage;
@@ -291,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const currentUrl = tabs[0].url;
 
-        // Проверяем, что это страница Google My Maps
+        // Verify that this is a Google My Maps page
         if (!isGoogleMyMapsUrl(currentUrl)) {
             pageInfo.textContent = t.notMyMaps;
             return;
@@ -304,9 +353,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (response) {
                 const pageTypeText = t.pageTypes[response.pageType] || 'unknown';
-                pageInfo.textContent = currentLang === 'en'
-                    ? `Current page: ${pageTypeText}`
-                    : `Текущая страница: ${pageTypeText}`;
+                if (currentLang === 'en') {
+                    pageInfo.textContent = `Current page: ${pageTypeText}`;
+                } else if (currentLang === 'uk') {
+                    pageInfo.textContent = `Поточна сторінка: ${pageTypeText}`;
+                } else {
+                    pageInfo.textContent = `Текущая страница: ${pageTypeText}`;
+                }
             } else {
                 pageInfo.textContent = t.unknownPage;
             }
@@ -318,14 +371,18 @@ document.addEventListener('DOMContentLoaded', function () {
     function showStatus(message, type = 'success') {
         if (!status) return;
 
+        if (statusHideTimeout) {
+            clearTimeout(statusHideTimeout);
+        }
         status.textContent = message;
         status.className = `status show ${type === 'error' ? 'error' : ''}`;
 
-        setTimeout(() => {
+        statusHideTimeout = setTimeout(() => {
             status.classList.remove('show');
+            statusHideTimeout = null;
         }, 3000);
     }
 
-    // Инициализируем язык при загрузке
+    // Initialize the language when the popup opens
     initLanguage();
 });

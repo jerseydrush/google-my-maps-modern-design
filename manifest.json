@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "My Maps — Updated Design",
-    "version": "2.4.9",
+    "version": "2.5.0",
     "description": "Modern design for Google My Maps by Jersey Drush",
     "web_accessible_resources": [
         {
@@ -10,7 +10,18 @@
                 "resources/pataka.png"
             ],
             "matches": [
-                "<all_urls>"
+                "https://www.google.ca/*",
+                "https://www.google.co.uk/*",
+                "https://www.google.com/*",
+                "https://www.google.com.tr/*",
+                "https://www.google.com.ua/*",
+                "https://www.google.de/*",
+                "https://www.google.es/*",
+                "https://www.google.fr/*",
+                "https://www.google.it/*",
+                "https://www.google.nl/*",
+                "https://www.google.pl/*",
+                "https://www.google.ru/*"
             ]
         }
     ],
@@ -25,7 +36,18 @@
         "scripting"
     ],
     "host_permissions": [
-        "https://www.google.com/maps/d/*"
+        "https://www.google.ca/maps/d/*",
+        "https://www.google.co.uk/maps/d/*",
+        "https://www.google.com/maps/d/*",
+        "https://www.google.com.tr/maps/d/*",
+        "https://www.google.com.ua/maps/d/*",
+        "https://www.google.de/maps/d/*",
+        "https://www.google.es/maps/d/*",
+        "https://www.google.fr/maps/d/*",
+        "https://www.google.it/maps/d/*",
+        "https://www.google.nl/maps/d/*",
+        "https://www.google.pl/maps/d/*",
+        "https://www.google.ru/maps/d/*"
     ],
     "content_scripts": [
         {

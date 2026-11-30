@@ -1,7 +1,13 @@
 # 🗺️ My Maps Modern Design
 
-[![Version](https://img.shields.io/badge/version-2.4.9-lightblue.svg)](https://github.com/jerseydrush/google-my-maps-modern-design/releases)
+[![Version](https://img.shields.io/badge/version-2.5.0-lightblue.svg)](https://github.com/jerseydrush/google-my-maps-modern-design/releases)
 [![License](https://img.shields.io/badge/license-MIT-darkgrey.svg)](LICENSE)
+
+## Language navigation
+
+- [English](#eng)
+- [Українська](#ukr)
+- [Русский](#rus)
 
 # ENG:
 
@@ -98,6 +104,59 @@ Thanks to everyone who tested and suggested improvements for this extension!
 ---
 
 *This extension is not an official Google product. Google My Maps is a trademark of Google LLC.*
+
+# UKR:
+
+**Google My Maps Modern Design** — розширення для Chromium (Chrome, Edge тощо), яке покращує вигляд інтерфейсу Google My Maps сучасними заокругленнями, тінями та анімаціями.
+
+---
+
+## ✨ Можливості
+
+### 🎨 Візуальні покращення
+- **Оновлений дизайн**: заокруглення та нова кольорова гама
+- **Сучасні тіні** та ефекти глибини
+- **Плавні анімації** під час наведення й взаємодії
+- **Кастомні смуги прокрутки** зі стильним оформленням
+- **Сучасний шрифт Google**
+- Інтерактивна **Патака** в куті екрана
+
+### 🛠️ Функціональні покращення
+- Покращені повзунки з індикатором прогресу та значенням
+- Стильні панелі інструментів, пошуку та масштабування
+- Оновлені діалогові вікна й випадаючі меню
+- Аккуратні картки інформації
+- Сучасний вигляд головної сторінки My Maps
+
+### ✅ Підтримка сторінок Google My Maps
+- Перегляд: `/viewer`
+- Редагування: `/edit`
+- Головна сторінка: `/maps/d/`
+- Копіювання: `/copy`
+- Основні домени Google та облікові записи `u/0/`, `u/1/` і наступні
+
+## 🚀 Встановлення
+
+1. Завантажте архів розширення.
+2. Розпакуйте його у зручну папку.
+3. Відкрийте `chrome://extensions/` або `edge://extensions/`.
+4. Увімкніть **«Режим розробника»**.
+5. Натисніть **«Завантажити розпаковане розширення»**.
+6. Оберіть папку проєкту.
+
+## ⚙️ Використання
+
+- Розширення застосовується автоматично після завантаження сторінки Google My Maps.
+- Натисніть іконку розширення для перегляду статусу, зміни мови та оновлення стилів.
+- Натисніть Патаку в куті екрана, щоб відкрити [telegram.me/patakyno](https://t.me/patakyno) у новій вкладці.
+
+## 📄 Ліцензія
+
+Проєкт поширюється за ліцензією MIT. Деталі у файлі [LICENSE](LICENSE).
+
+---
+
+*Це розширення не є офіційним продуктом Google. Google My Maps є торговою маркою Google LLC.*
 
 # RUS:
 

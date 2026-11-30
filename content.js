@@ -1,6 +1,6 @@
 // content.js - My Maps Modern Design
 
-// ===== КОНФИГУРАЦИЯ =====
+// ===== CONFIGURATION =====
 const CONFIG = {
     checkboxes: {
         borderColor: '#1d458540',
@@ -12,14 +12,15 @@ const CONFIG = {
         sliderDelay: 100
     }
 };
+const sliderObservers = new WeakMap();
 
 function changeFavicon() {
     const newFavicon = chrome.runtime.getURL('icons/favicon.png');
 
-    // Удаляем старую иконку
+    // Remove the existing favicon
     document.querySelectorAll("link[rel*='icon']").forEach(link => link.remove());
 
-    // Создаём новую
+    // Create the new favicon
     const link = document.createElement('link');
     link.rel = 'shortcut icon';
     link.href = newFavicon;
@@ -34,118 +35,134 @@ function init() {
     }
 }
 
-// Запускаем и следим за изменениями
+// Start and keep the favicon synchronized
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
     init();
 }
 
-// На случай если сайт меняет иконку позже
-new MutationObserver(() => {
-    const currentIcon = document.querySelector("link[rel*='icon']");
-    if (currentIcon && !currentIcon.href.includes('chrome-extension://')) {
-        init();
-    }
-}).observe(document.head, { childList: true, subtree: true });
+// Restore the favicon if the website replaces it later
+if (!globalThis.__myMapsFaviconObserver) {
+    globalThis.__myMapsFaviconObserver = new MutationObserver(() => {
+        const currentIcon = document.querySelector("link[rel*='icon']");
+        if (currentIcon && !currentIcon.href.includes('chrome-extension://')) {
+            init();
+        }
+    });
+    globalThis.__myMapsFaviconObserver.observe(document.head, { childList: true, subtree: true });
+}
 
-// ===== ДЕКОРАТИВНАЯ КАРТИНКА ПАТАКИ =====
+// ===== DECORATIVE PATAKA IMAGE =====
 function setPatakaLogo() {
     try {
         const pageType = getPageType();
-        const style = document.createElement('style');
-        style.id = 'pataka-logo-style';
+        let style = document.getElementById('pataka-logo-style');
+        if (!style) {
+            style = document.createElement('style');
+            style.id = 'pataka-logo-style';
+            document.head.appendChild(style);
+        }
 
-        // Получаем URL картинки из ресурсов расширения
         const patakaUrl = chrome.runtime.getURL('resources/pataka.png');
+        const position = pageType === 'main'
+            ? 'left: 20px; bottom: 20px;'
+            : pageType === 'edit'
+                ? 'right: 5px; bottom: 140px;'
+                : 'right: 6px; bottom: 70px;';
 
-        // Базовые стили для всех страниц
-        let css = `
+        const css = `
             :root {
                 --pataka-logo: url(${patakaUrl}) !important;
             }
+            #pataka-logo-button {
+                position: fixed;
+                ${position}
+                width: 48px;
+                height: 48px;
+                display: block;
+                border: 0;
+                border-radius: 50%;
+                background: transparent var(--pataka-logo) center / contain no-repeat;
+                cursor: pointer;
+                z-index: 2147483647;
+                text-decoration: none;
+                transform: scale(1);
+                transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                            filter 0.25s ease;
+                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
+                outline: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            #pataka-logo-button:hover,
+            #pataka-logo-button:focus-visible {
+                transform: scale(1.12);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.24));
+            }
+            #pataka-logo-button.pataka-bubble {
+                animation: pataka-bubble 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            @keyframes pataka-bubble {
+                0% { transform: scale(1); }
+                45% { transform: scale(1.28); }
+                72% { transform: scale(0.94); }
+                100% { transform: scale(1); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #pataka-logo-button {
+                    transition: none;
+                }
+                #pataka-logo-button.pataka-bubble {
+                    animation: none;
+                }
+            }
         `;
 
-        // Разные позиции для разных типов страниц
-        if (pageType === 'viewer') {
-            // Позиция для страницы просмотра
-            css += `
-                .gm-style>div:first-child::before {
-                    content: '';
-                    position: absolute;
-                    right: 6px;
-                    bottom: 70px;
-                    width: 48px;
-                    height: 48px;
-                    background-image: var(--pataka-logo, none);
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    opacity: 1;
-                    z-index: 999;
-                    pointer-events: none;
-                }
-            `;
-        } else if (pageType === 'edit') {
-            // Позиция для страницы редактирования
-            css += `
-                .gm-style>div:first-child::before {
-                    content: '';
-                    position: absolute;
-                    right: 5px;
-                    bottom: 140px;
-                    width: 48px;
-                    height: 48px;
-                    background-image: var(--pataka-logo, none);
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    opacity: 1;
-                    z-index: 999;
-                    pointer-events: none;
-                }
-            `;
-        } else {
-            // Для главной страницы и других
-            css += `
-                .QT3Do-haAclf>div:first-child::before {
-                    content: '';
-                    position: absolute;
-                    left: 20px;
-                    bottom: 20px;
-                    width: 48px;
-                    height: 48px;
-                    background-image: var(--pataka-logo, none);
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    opacity: 1;
-                    z-index: 999;
-                    pointer-events: none;
-                }
-            `;
-        }
-
         style.textContent = css;
-        document.head.appendChild(style);
-        console.log(`Pataka created for page: ${pageType}`);
+
+        let button = document.getElementById('pataka-logo-button');
+        if (!button && document.body) {
+            button = document.createElement('a');
+            button.id = 'pataka-logo-button';
+            button.href = 'https://t.me/patakyno';
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+            button.setAttribute('aria-label', 'Open Patakyno on Telegram');
+            button.title = 'Patakyno';
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                button.classList.remove('pataka-bubble');
+                void button.offsetWidth;
+                button.classList.add('pataka-bubble');
+                button.addEventListener('animationend', () => {
+                    button.classList.remove('pataka-bubble');
+                }, { once: true });
+                setTimeout(() => {
+                    window.open(button.href, '_blank', 'noopener,noreferrer');
+                }, 2000);
+            });
+            document.body.appendChild(button);
+        }
+        console.log(`Pataka applied for page: ${pageType}`);
     } catch (error) {
         console.warn('Failed to create Pataka:', error.message);
     }
 }
 
-// ===== УТИЛИТЫ =====
+// ===== UTILITIES =====
 function getPageType() {
     const url = window.location.href;
     const path = window.location.pathname;
 
-    // Главная страница: /maps/d/ или /maps/d/u/0/ и т.д.
+    // Home page: /maps/d/ or /maps/d/u/0/ and so on
     if (path === '/maps/d/' || path.match(/^\/maps\/d\/u\/\d+\/$/)) {
         return 'main';
     }
 
-    return url.includes('/viewer?') ? 'viewer' :
-        url.includes('/edit?') ? 'edit' : 'other';
+    if (url.includes('/viewer?') || url.includes('/viewer')) return 'viewer';
+    if (url.includes('/edit?') || url.includes('/edit')) return 'edit';
+    if (url.includes('/copy?') || url.includes('/copy')) return 'copy';
+    return 'other';
 }
 
 function safeQuerySelector(selector) {
@@ -157,7 +174,7 @@ function safeQuerySelector(selector) {
     }
 }
 
-// ===== СТИЛИЗАЦИЯ ЧЕКБОКСОВ =====
+// ===== CHECKBOX STYLING =====
 function styleCheckboxesSafely() {
     try {
         const selectors = [
@@ -195,12 +212,12 @@ function styleCheckboxesSafely() {
     }
 }
 
-// ===== УЛУЧШЕННЫЕ СЛАЙДЕРЫ =====
+// ===== IMPROVED SLIDERS =====
 function createSliderProgressBar(slider) {
     const track = slider.querySelector('.VIpgJd-SxecR-skjTt');
     if (!track) return null;
 
-    // Удаляем старый прогресс-бар если есть
+    // Remove the existing progress bar
     const oldBar = track.querySelector('.pataka-slider-progress');
     if (oldBar) oldBar.remove();
 
@@ -255,6 +272,32 @@ function createSliderValueDisplay(handle, value, unit = '%') {
     return valueDisplay;
 }
 
+function setupSliderPointerHandlers() {
+    if (globalThis.__myMapsSliderPointerHandlers) return;
+
+    const releaseSlider = () => {
+        document.querySelectorAll('.pataka-dragging').forEach(slider => {
+            slider.classList.remove('pataka-dragging');
+            const handle = slider.querySelector('.VIpgJd-SxecR-PFprWc');
+            const display = handle?.querySelector('.pataka-slider-value');
+            if (display) {
+                display.classList.remove('pataka-dragging-active');
+                setTimeout(() => {
+                    if (!slider.classList.contains('pataka-dragging') &&
+                        !handle.matches(':hover')) {
+                        display.style.opacity = '0';
+                    }
+                }, 1000);
+            }
+        });
+    };
+
+    document.addEventListener('mouseup', releaseSlider);
+    document.addEventListener('touchend', releaseSlider, { passive: true });
+    document.addEventListener('pointercancel', releaseSlider, { passive: true });
+    globalThis.__myMapsSliderPointerHandlers = true;
+}
+
 function enhanceSlidersWithProgress() {
     try {
         const sliders = safeQuerySelector('.VIpgJd-SxecR:not(.pataka-enhanced)');
@@ -264,27 +307,27 @@ function enhanceSlidersWithProgress() {
             try {
                 slider.classList.add('pataka-enhanced');
 
-                const currentValue = parseInt(slider.getAttribute('aria-valuenow') || '0');
-                const maxValue = parseInt(slider.getAttribute('aria-valuemax') || '100');
-                const minValue = parseInt(slider.getAttribute('aria-valuemin') || '0');
+                const currentValue = Number.parseInt(slider.getAttribute('aria-valuenow') || '0', 10);
+                const maxValue = Number.parseInt(slider.getAttribute('aria-valuemax') || '100', 10);
+                const minValue = Number.parseInt(slider.getAttribute('aria-valuemin') || '0', 10);
 
                 const progress = maxValue > minValue ?
                     ((currentValue - minValue) / (maxValue - minValue)) * 100 : 0;
 
                 slider.style.setProperty('--slider-progress', `${progress}%`);
 
-                // Создаем прогресс-бар
+                // Create the progress bar
                 const progressBar = createSliderProgressBar(slider);
                 if (progressBar) {
                     progressBar.style.width = `${progress}%`;
                 }
 
-                // Обновляем значение на ползунке
+                // Update the value displayed on the handle
                 const handle = slider.querySelector('.VIpgJd-SxecR-PFprWc');
                 if (handle) {
                     handle.style.left = `${progress}%`;
 
-                    // Определяем единицы измерения
+                    // Determine the value unit
                     let unit = '%';
                     if (slider.id === 'stylepopup-borderwidth' || slider.id === 'stylepopup-linewidth') {
                         const pixels = currentValue / (slider.id === 'stylepopup-borderwidth' ? 100 : 1000);
@@ -294,7 +337,7 @@ function enhanceSlidersWithProgress() {
                         createSliderValueDisplay(handle, currentValue, unit);
                     }
 
-                    // Добавляем обработчики для отображения значения
+                    // Add handlers that show the value
                     handle.addEventListener('mouseenter', () => {
                         const display = handle.querySelector('.pataka-slider-value');
                         if (display) display.style.opacity = '1';
@@ -303,18 +346,15 @@ function enhanceSlidersWithProgress() {
                     handle.addEventListener('mouseleave', () => {
                         const display = handle.querySelector('.pataka-slider-value');
                         if (display) {
-                            // Если ползунок двигается, не скрываем значение
+                            // If the handle is moving, keep the value visible
                             if (!slider.classList.contains('pataka-dragging')) {
                                 display.style.opacity = '0';
                             }
                         }
                     });
 
-                    // ДРАГГИНГ: показываем значение при перемещении
-                    let isDragging = false;
-
+                    // Dragging: keep the value visible while moving
                     handle.addEventListener('mousedown', () => {
-                        isDragging = true;
                         slider.classList.add('pataka-dragging');
                         const display = handle.querySelector('.pataka-slider-value');
                         if (display) {
@@ -323,61 +363,24 @@ function enhanceSlidersWithProgress() {
                         }
                     });
 
-                    document.addEventListener('mouseup', () => {
-                        if (isDragging) {
-                            isDragging = false;
-                            slider.classList.remove('pataka-dragging');
-
-                            const display = handle.querySelector('.pataka-slider-value');
-                            if (display) {
-                                display.classList.remove('pataka-dragging-active');
-
-                                // Показываем ещё 1 секунду после отпускания, затем скрываем
-                                setTimeout(() => {
-                                    if (!slider.classList.contains('pataka-dragging') &&
-                                        !handle.matches(':hover')) {
-                                        display.style.opacity = '0';
-                                    }
-                                }, 1000);
-                            }
-                        }
-                    });
-
-                    // Для тач-устройств
+                    // Touch-device support
                     handle.addEventListener('touchstart', () => {
-                        isDragging = true;
                         slider.classList.add('pataka-dragging');
                         const display = handle.querySelector('.pataka-slider-value');
                         if (display) {
                             display.style.opacity = '1';
                             display.classList.add('pataka-dragging-active');
-                        }
-                    }, { passive: true });
-
-                    document.addEventListener('touchend', () => {
-                        if (isDragging) {
-                            isDragging = false;
-                            slider.classList.remove('pataka-dragging');
-
-                            const display = handle.querySelector('.pataka-slider-value');
-                            if (display) {
-                                display.classList.remove('pataka-dragging-active');
-
-                                setTimeout(() => {
-                                    if (!slider.classList.contains('pataka-dragging')) {
-                                        display.style.opacity = '0';
-                                    }
-                                }, 1000);
-                            }
                         }
                     }, { passive: true });
                 }
 
-                // Наблюдаем за изменениями значения
+                // Observe changes to the slider value
+                sliderObservers.get(slider)?.disconnect();
                 const observer = new MutationObserver((mutations) => {
                     mutations.forEach((mutation) => {
                         if (mutation.attributeName === 'aria-valuenow') {
-                            const newValue = parseInt(slider.getAttribute('aria-valuenow'));
+                            const newValue = Number.parseInt(slider.getAttribute('aria-valuenow'), 10);
+                            if (!Number.isFinite(newValue)) return;
                             const newProgress = maxValue > minValue ?
                                 ((newValue - minValue) / (maxValue - minValue)) * 100 : 0;
 
@@ -386,7 +389,7 @@ function enhanceSlidersWithProgress() {
                             if (progressBar) progressBar.style.width = `${newProgress}%`;
                             if (handle) handle.style.left = `${newProgress}%`;
 
-                            // Обновляем отображаемое значение
+                            // Update the displayed value
                             const valueDisplay = handle?.querySelector('.pataka-slider-value');
                             if (valueDisplay) {
                                 if (slider.id === 'stylepopup-borderwidth' || slider.id === 'stylepopup-linewidth') {
@@ -396,7 +399,7 @@ function enhanceSlidersWithProgress() {
                                     valueDisplay.textContent = `${newValue}%`;
                                 }
 
-                                // При изменении значения показываем на 1.5 секунды
+                                // Show the value for 1.5 seconds after a change
                                 if (!slider.classList.contains('pataka-dragging')) {
                                     valueDisplay.style.opacity = '1';
                                     clearTimeout(valueDisplay._hideTimeout);
@@ -417,6 +420,7 @@ function enhanceSlidersWithProgress() {
                     attributes: true,
                     attributeFilter: ['aria-valuenow']
                 });
+                sliderObservers.set(slider, observer);
 
             } catch (sliderError) {
                 console.warn('Slider improvement error:', sliderError.message);
@@ -427,15 +431,19 @@ function enhanceSlidersWithProgress() {
     }
 }
 
-// ===== ФУНКЦИЯ ПРИМЕНЕНИЯ ВСЕХ СТИЛЕЙ =====
+// ===== APPLY ALL STYLES =====
 function applyAllStyles() {
     styleCheckboxesSafely();
     enhanceSlidersWithProgress();
 }
 
-// ===== НАБЛЮДАТЕЛЬ ЗА ИЗМЕНЕНИЯМИ =====
+// ===== DOM CHANGE OBSERVER =====
 function createDOMObserver() {
     try {
+        if (!document.body) return null;
+        if (globalThis.__myMapsDOMObserver) {
+            globalThis.__myMapsDOMObserver.disconnect();
+        }
         let timeoutId;
 
         const observer = new MutationObserver(() => {
@@ -449,7 +457,7 @@ function createDOMObserver() {
             );
 
             if (hasChanges) {
-                // Дебаунс чтобы не вызывать слишком часто
+                // Debounce frequent DOM changes
                 clearTimeout(timeoutId);
                 timeoutId = setTimeout(applyAllStyles, 300);
             }
@@ -459,6 +467,7 @@ function createDOMObserver() {
             childList: true,
             subtree: true
         });
+        globalThis.__myMapsDOMObserver = observer;
 
         return observer;
     } catch (error) {
@@ -467,12 +476,13 @@ function createDOMObserver() {
     }
 }
 
-// ===== ИНИЦИАЛИЗАЦИЯ =====
+// ===== INITIALIZATION =====
 function initialize() {
     try {
         const pageType = getPageType();
         console.log(`🚀 My Maps Modern Design launched (${pageType})`);
 
+        setupSliderPointerHandlers();
         setPatakaLogo();
         applyAllStyles();
         createDOMObserver();
@@ -488,7 +498,7 @@ function initialize() {
     }
 }
 
-// ===== ОБРАБОТЧИКИ СООБЩЕНИЙ =====
+// ===== MESSAGE HANDLER =====
 function setupMessageHandlers() {
     try {
         chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
@@ -498,7 +508,7 @@ function setupMessageHandlers() {
                     sendResponse({
                         success: true,
                         pageType: getPageType(),
-                        message: `Стили применены для ${getPageType()} страницы`
+                        message: `Styles applied for the ${getPageType()} page`
                     });
                 } else if (request.action === "getPageInfo") {
                     sendResponse({
@@ -517,9 +527,14 @@ function setupMessageHandlers() {
     }
 }
 
-// ===== ОСНОВНОЙ ЗАПУСК =====
+// ===== MAIN ENTRY POINT =====
 (function main() {
-    // Ждем загрузки DOM
+    if (globalThis.__myMapsModernDesignLoaded) {
+        return;
+    }
+    globalThis.__myMapsModernDesignLoaded = true;
+
+    // Wait for the DOM to load
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initialize();
@@ -530,7 +545,7 @@ function setupMessageHandlers() {
         setupMessageHandlers();
     }
 
-    // Обработчик ошибок изображений
+    // Ignore image errors from Google-owned UI assets
     document.addEventListener('error', (e) => {
         if (e.target.tagName === 'IMG') {
             e.preventDefault();

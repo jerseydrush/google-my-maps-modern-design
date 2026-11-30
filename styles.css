@@ -9,31 +9,8 @@
 
 /* ===== Google Sans Fonts ===== */
 
-/* Load Google Sans font */
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
-
-/* Base font for all elements - EXCLUDE google-symbols class */
+/* Base font for My Maps UI - EXCLUDE google-symbols class */
 .HzV7m-mU4ghb *:not(.google-symbols):not(.add_to_drive):not([class*="drive"]):not([jsname="drive"]),
-body:not(.google-symbols),
-html:not(.google-symbols),
-div:not(.google-symbols),
-span:not(.google-symbols),
-button:not(.google-symbols),
-input:not(.google-symbols),
-textarea:not(.google-symbols),
-select:not(.google-symbols),
-a:not(.google-symbols),
-p:not(.google-symbols),
-h1:not(.google-symbols),
-h2:not(.google-symbols),
-h3:not(.google-symbols),
-h4:not(.google-symbols),
-h5:not(.google-symbols),
-h6:not(.google-symbols),
-li:not(.google-symbols),
-td:not(.google-symbols),
-th:not(.google-symbols),
-label:not(.google-symbols),
 .gm-style:not(.google-symbols),
 .gm-style *:not(.google-symbols) {
     font-family: 'Google Sans', 'Product Sans', 'Roboto', Arial, Helvetica, sans-serif !important;
@@ -60,23 +37,21 @@ label:not(.google-symbols),
     font-feature-settings: "liga" !important;
 }
 
-/* Load Material Icons for Drive button */
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
-
 /* Bold text weight */
-b,
-strong {
+.HzV7m-mU4ghb b,
+.HzV7m-mU4ghb strong,
+.gm-style b,
+.gm-style strong {
     font-weight: 500 !important;
 }
 
 /* Headers weight */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
+.HzV7m-mU4ghb h1,
+.HzV7m-mU4ghb h2,
+.HzV7m-mU4ghb h3,
+.HzV7m-mU4ghb h4,
+.HzV7m-mU4ghb h5,
+.HzV7m-mU4ghb h6,
 [class*="heading"],
 [class*="title"],
 [class*="header"] {
@@ -84,8 +59,8 @@ h6,
 }
 
 /* Secondary text */
-small,
-.small,
+.HzV7m-mU4ghb small,
+.HzV7m-mU4ghb .small,
 [class*="secondary"],
 [class*="description"],
 [class*="hint"] {
@@ -109,7 +84,6 @@ small,
 }
 
 /* Buttons */
-button,
 .LgbsSe,
 .tk3N6e-LgbsSe,
 .VIpgJd-INgbqf-LgbsSe,
@@ -118,10 +92,10 @@ button,
 }
 
 /* Input fields */
-input,
-textarea,
-select,
-[contenteditable="true"] {
+.HzV7m-mU4ghb input,
+.HzV7m-mU4ghb textarea,
+.HzV7m-mU4ghb select,
+.HzV7m-mU4ghb [contenteditable="true"] {
     font-weight: 400 !important;
 }
 
@@ -236,7 +210,7 @@ div.XKSfm-Sx9Kwc,
     overflow: hidden !important;
 }
 
-/* ===== Серые иконки в чёрные ===== */
+/* ===== Gray icons ===== */
 .i4ewOd-rymPhb-rymPhb-nUpftc .i4ewOd-ibnC6b-xl07Ob-Bz112c,
 .i4ewOd-rymPhb-rymPhb-nUpftc .i4ewOd-ibnC6b-euCgFf-Bz112c,
 .i4ewOd-ibnC6b-PoC6nf-jOfkMb-Bz112c,
@@ -288,8 +262,8 @@ div.XKSfm-Sx9Kwc,
     color: #555 !important;
 }
 
-input::placeholder,
-textarea::placeholder {
+.HzV7m-mU4ghb input::placeholder,
+.HzV7m-mU4ghb textarea::placeholder {
     color: rgb(8, 66, 160) !important;
 }
 
@@ -332,7 +306,7 @@ div.XKSfm-Sx9Kwc-xJ5Hnf,
 }
 
 .nJjxad-LgbsSe {
-    background-color: none !important;
+    background-color: transparent !important;
     opacity: .7 !important;
     transition: all 0.2s ease !important;
 }
@@ -368,7 +342,7 @@ div.XKSfm-Sx9Kwc-xJ5Hnf,
     background-position: -63px -21px !important;
 }
 
-/* Попапы и меню */
+/* Popups and menus */
 div.XKSfm-Sx9Kwc,
 .JPdR6b,
 .VIpgJd-xl07Ob,
@@ -377,7 +351,7 @@ div.XKSfm-Sx9Kwc,
     border: 1px solid transparent !important;
 }
 
-/* Элементы выпадающих меню */
+/* Dropdown menu items */
 .JPdR6b {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
 }
@@ -398,7 +372,7 @@ div.XKSfm-Sx9Kwc,
     outline: none !important;
 }
 
-/* Кнопка режима редактирования */
+/* Editing mode button */
 .yePe5c-d75Caf:first-child,
 .ilErfe-yePe5c-haAclf #mp-footer-copyright {
     border-top-left-radius: 10px !important;
@@ -453,7 +427,7 @@ div.XKSfm-Sx9Kwc,
     color: #393939 !important;
 }
 
-/* ===== СТИЛИ ДЛЯ СТРАНИЦЫ ПРОСМОТРА (VIEWER) ===== */
+/* ===== VIEWER PAGE STYLES ===== */
 
 /* Header background */
 .HzV7m-tJHJj,
@@ -502,7 +476,7 @@ div.XKSfm-Sx9Kwc,
     border-bottom: none !important;
 }
 
-/* Чекбоксы */
+/* Checkboxes */
 .HzV7m-pbTTYe-PGTmtf,
 .HzV7m-pbTTYe-PGTmtf.N2RpBe,
 .uVccjd .ABuLec-MPu53c,
@@ -541,7 +515,7 @@ div.XKSfm-Sx9Kwc,
     border-radius: 25px !important;
 }
 
-/* Информационный блок */
+/* Information block */
 .mU4ghb-X9G3K-tJHJj,
 .G0jgYd-b0t70b-x5cW0b-i4ewOd,
 .wT65Ac-LS81yb,
@@ -583,18 +557,18 @@ div.XKSfm-Sx9Kwc,
     white-space: normal !important;
 }
 
-/* Нижний блок */
+/* Bottom block */
 .mU4ghb-pbTTYe-n0tgWb-haAclf {
     height: calc(100vh - 100px) !important;
 }
 
-/* Фикс кнопки переключения карты */
+/* Map mode switch fix */
 .OFA0We-haAclf .OFA0We-HzV7m,
 div.OFA0We-haAclf.OFA0We-HzV7m {
     margin-top: 0 !important;
 }
 
-/* Бiкiвая панiль */
+/* Sidebar panel */
 .gdGlUc-QA0Szd {
     box-shadow: 0 0 6px rgba(0, 0, 0, .3) !important;
 }
@@ -604,7 +578,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     margin: 10px 10px !important;
 }
 
-/* Ник и почта */
+/* Name and email */
 .QA0Szd-xqKM5b-fmcmS,
 .QA0Szd-coe6tb-fmcmS {
     text-shadow: none !important;
@@ -622,7 +596,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     text-overflow: ellipsis !important;
 }
 
-/* Аватарка по центру */
+/* Centered avatar */
 .QA0Szd-KCsjgf-xJzy8c {
     display: flex !important;
     align-items: center !important;
@@ -678,7 +652,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     color: rgb(8, 66, 160) !important;
 }
 
-/* Details from Google Maps на Viewer */
+/* Google Maps details on the viewer */
 .qqvbed-VTkLkc.fO2voc-jRmmHf-LJTIlf {
     border-radius: 12px !important;
     padding: 20px 100px 12px 25px !important;
@@ -691,7 +665,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     transform: translateY(-1px) !important;
 }
 
-/* Отображение фото */
+/* Photo display */
 .qqvbed-cGMI2b-HiaYvf {
     border-radius: 12px !important;
     box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px !important;
@@ -705,7 +679,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
 
 .qqvbed-cGMI2b-HiaYvf-cHYyed {
     background-image: none !important;
-    background-color: none !important;
+    background-color: transparent !important;
 }
 
 /* GMM Logo */
@@ -714,7 +688,7 @@ div.OFA0We-haAclf.OFA0We-HzV7m {
     background: url('https://raw.githubusercontent.com/jerseydrush/google-my-maps-modern-design/refs/heads/main/resources/GoogleMyMaps.png') left top / contain no-repeat !important;
 }
 
-/* ===== СТИЛИ ДЛЯ СТРАНИЦЫ РЕДАКТИРОВАНИЯ (EDIT) ===== */
+/* ===== EDIT PAGE STYLES ===== */
 
 #map-title-desc-bar .i4ewOd-r4nke {
     padding: 10px 12px !important;
@@ -848,7 +822,7 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
     margin-right: 4px !important;
 }
 
-/* Панели инструментов */
+/* Tool panels */
 .VIpgJd-INgbqf,
 .sfGayb-uXLMpd-INgbqf-RCfa3e,
 .nA1mMd-INgbqf-RCfa3e,
@@ -876,14 +850,12 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
 }
 
 #drawingToolbar,
-#drawingToolbar,
-#measureToolbar,
 #measureToolbar,
 #mobileToolbar {
     background: rgb(255, 255, 255) !important;
 }
 
-/* Кнопки панели инструментов */
+/* Tool panel buttons */
 #drawingToolbar .VIpgJd-INgbqf-LgbsSe-gk6SMd,
 #drawingToolbar .VIpgJd-INgbqf-LgbsSe-barxie,
 #measureToolbar .VIpgJd-INgbqf-LgbsSe-gk6SMd,
@@ -966,7 +938,7 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
     border-color: #5e98d2 !important;
 }
 
-/* Уведомления */
+/* Notifications */
 .tk3N6e-cXJiPb-TSZdd {
     border-width: 10px;
     min-height: 14px;
@@ -978,7 +950,7 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* Сообщения */
+/* Messages */
 .tk3N6e-cXJiPb-Tswv1b,
 .neVct-n9oEIb .Te60Vd-ZMv3u.dIxMhd-bN97Pc-b3rLgd,
 .un1lmc-xguqbd-aijzrb,
@@ -1012,7 +984,7 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
     text-decoration: underline !important;
 }
 
-/* Блок описания карты */
+/* Map description block */
 .ornU0b-mU4ghb-ij8cu {
     position: absolute;
     left: 320px !important;
@@ -1053,7 +1025,7 @@ div.fO2voc-jRmmHf-MZArnb-r4nke {
     box-shadow: none !important;
 }
 
-/* Таблица атрибутов */
+/* Attribute table */
 .i4ewOd-TaUzNb-p83tee-jyrRxf,
 .i4ewOd-TaUzNb-haAclf div.i4ewOd-TaUzNb-g7W7Ed-haAclf,
 .fO2voc-jRmmHf-LJTIlf {
@@ -1104,7 +1076,7 @@ div.fO2voc-jRmmHf-LJTIlf {
     top: 1px !important;
 }
 
-/* Цвет текста */
+/* Text color */
 .HzV7m-mU4ghb-nUpftc-NnAfwf-fmcmS,
 .mU4ghb-IMAj2e-IT5dJd-fmcmS,
 .i4ewOd-nUpftc-NnAfwf-fmcmS,
@@ -1115,13 +1087,13 @@ div.fO2voc-jRmmHf-LJTIlf {
     opacity: 1 !important;
 }
 
-/* Ховер эффекты */
+/* Hover effects */
 .i4ewOd-LQLjdd:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
     transform: translateY(-2px) !important;
 }
 
-/* Кнопки и элементы */
+/* Buttons and elements */
 .b0t70b-V68bde {
     box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 12px !important;
     border: 1px solid transparent !important;
@@ -1169,7 +1141,7 @@ div.fO2voc-jRmmHf-LJTIlf {
     margin-bottom: 1px !important;
 }
 
-/* Таблицы */
+/* Tables */
 #table-top-left-cell,
 .jyrRxf-haAclf TH>DIV:first-child,
 TD.jyrRxf-oKdM2c-tJHJj {
@@ -1198,7 +1170,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     border: 1px solid transparent !important;
 }
 
-/* Кнопки и инпуты */
+/* Buttons and inputs */
 .XKSfm-Sx9Kwc-c6xFrd button,
 .tk3N6e-LgbsSe-n2to0e,
 #table-toolbar-filter-input,
@@ -1270,7 +1242,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     color: white !important;
 }
 
-/* Отображение фото */
+/* Photo display */
 .dwFJGb-u7eiKf {
     border-radius: 25px 25px 0 0 !important;
 }
@@ -1279,7 +1251,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     border-radius: 0 0 25px 25px !important;
 }
 
-/* Панель поиска */
+/* Search panel */
 .G0jgYd-ZMv3u,
 .G0jgYd-tJHJj-ibnC6b,
 .ztA2jd-SUR3Rd {
@@ -1344,7 +1316,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     bottom: 55px !important;
 }
 
-/* ===== СЛАЙДЕРЫ ===== */
+/* ===== SLIDERS ===== */
 
 .VIpgJd-SxecR {
     position: relative !important;
@@ -1455,29 +1427,41 @@ TD.jyrRxf-oKdM2c-tJHJj {
     padding: 0 !important;
 }
 
-/* ===== СКРОЛЛБАРЫ ===== */
+/* ===== SCROLLBARS ===== */
 
-/* Для всех элементов с overflow: scroll/auto */
-* {
+/* All elements with overflow: scroll/auto */
+.HzV7m-mU4ghb,
+.HzV7m-mU4ghb *,
+.gm-style,
+.gm-style * {
     scrollbar-width: thin !important;
     scrollbar-color: rgba(45, 75, 100, 0.2) transparent !important;
 }
 
-/* Chrome/Edge/Safari - для всех элементов */
-::-webkit-scrollbar {
+/* Chrome/Edge/Safari - all elements */
+.HzV7m-mU4ghb::-webkit-scrollbar,
+.HzV7m-mU4ghb *::-webkit-scrollbar,
+.gm-style::-webkit-scrollbar,
+.gm-style *::-webkit-scrollbar {
     width: 12px !important;
     height: 12px !important;
 }
 
-/* Дорожка для всех элементов */
-::-webkit-scrollbar-track {
+/* Track for all elements */
+.HzV7m-mU4ghb::-webkit-scrollbar-track,
+.HzV7m-mU4ghb *::-webkit-scrollbar-track,
+.gm-style::-webkit-scrollbar-track,
+.gm-style *::-webkit-scrollbar-track {
     background: transparent !important;
     border-radius: 6px !important;
     margin: 4px !important;
 }
 
-/* Ползунок для всех элементов */
-::-webkit-scrollbar-thumb {
+/* Thumb for all elements */
+.HzV7m-mU4ghb::-webkit-scrollbar-thumb,
+.HzV7m-mU4ghb *::-webkit-scrollbar-thumb,
+.gm-style::-webkit-scrollbar-thumb,
+.gm-style *::-webkit-scrollbar-thumb {
     background: rgba(45, 75, 100, 0.2) !important;
     border-radius: 6px !important;
     min-height: 40px !important;
@@ -1485,22 +1469,31 @@ TD.jyrRxf-oKdM2c-tJHJj {
     background-clip: content-box !important;
 }
 
-/* Ползунок при наведении */
-::-webkit-scrollbar-thumb:hover {
+/* Thumb on hover */
+.HzV7m-mU4ghb::-webkit-scrollbar-thumb:hover,
+.HzV7m-mU4ghb *::-webkit-scrollbar-thumb:hover,
+.gm-style::-webkit-scrollbar-thumb:hover,
+.gm-style *::-webkit-scrollbar-thumb:hover {
     background: rgba(45, 75, 100, 0.2) !important;
     border: 3px solid transparent !important;
     background-clip: content-box !important;
 }
 
-/* Активный ползунок */
-::-webkit-scrollbar-thumb:active {
+/* Active thumb */
+.HzV7m-mU4ghb::-webkit-scrollbar-thumb:active,
+.HzV7m-mU4ghb *::-webkit-scrollbar-thumb:active,
+.gm-style::-webkit-scrollbar-thumb:active,
+.gm-style *::-webkit-scrollbar-thumb:active {
     background: rgba(45, 75, 100, 0.3) !important;
     border: 3px solid transparent !important;
     background-clip: content-box !important;
 }
 
-/* Углы */
-::-webkit-scrollbar-corner {
+/* Corners */
+.HzV7m-mU4ghb::-webkit-scrollbar-corner,
+.HzV7m-mU4ghb *::-webkit-scrollbar-corner,
+.gm-style::-webkit-scrollbar-corner,
+.gm-style *::-webkit-scrollbar-corner {
     background: transparent !important;
 }
 
@@ -1509,9 +1502,9 @@ TD.jyrRxf-oKdM2c-tJHJj {
     overflow-y: auto !important;
 }
 
-/* ===== СТИЛИ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ===== */
+/* ===== HOME PAGE STYLES ===== */
 
-/* Фоны и шапка */
+/* Backgrounds and header */
 #docs-editor {
     background: rgb(248, 250, 253) !important;
 }
@@ -1533,13 +1526,13 @@ TD.jyrRxf-oKdM2c-tJHJj {
     padding: 10px 10px !important;
 }
 
-/* Первый элемент */
+/* First item */
 .i4ewOd-rymPhb-ibnC6b-haAclf:first-child {
     border-radius: 12px 12px 0 0 !important;
     border-bottom: none !important;
 }
 
-/* Последний элемент */
+/* Last item */
 .i4ewOd-rymPhb-ibnC6b-haAclf:last-child {
     border-radius: 0 0 12px 12px !important;
     border-top: none !important;
@@ -1549,7 +1542,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     background: none !important;
 }
 
-/* Элементы карт */
+/* Map items */
 .i4ewOd-rymPhb-ObfsIf-nUpftc .i4ewOd-ibnC6b-JUCs7e,
 .i4ewOd-rymPhb-ObfsIf-nUpftc .i4ewOd-rymPhb-ibnC6b-haAclf {
     border-radius: 12px !important;
@@ -1563,7 +1556,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     transform: translateY(-1px) !important;
 }
 
-/* Центрирование кнопок в строке по вертикали */
+/* Vertically center buttons in the row */
 .QT3Do-t0O6ic-LgbsSe-haAclf {
     display: flex !important;
     align-items: center !important;
@@ -1638,7 +1631,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     display: none !important;
 }
 
-/* Кнопки */
+/* Buttons */
 .mrslJ {
     border-bottom: 1px solid transparent !important;
 }
@@ -1677,7 +1670,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     box-shadow: none !important;
 }
 
-/* Фиксы выпадающих меню для print и на главной странице */
+/* Dropdown fixes for print and the home page */
 .MocG8c.ZB46qe-wQNmvb.LMgvRb.KKjvXb {
     border: none !important;
     box-shadow: none !important;
@@ -1793,7 +1786,7 @@ TD.jyrRxf-oKdM2c-tJHJj {
     background-position: -25px -118px !important;
 }
 
-/* ===== ФУТЕР И ДОПОЛНИТЕЛЬНЫЕ ЭЛЕМЕНТЫ ===== */
+/* ===== FOOTER AND ADDITIONAL ELEMENTS ===== */
 
 .g3VIld,
 .mU4ghb-vVws8e {
